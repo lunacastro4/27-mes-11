@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de Curiosidades 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Tela inicial -->
+  <div id="login-screen" class="screen active">
+    <h1>Quiz de Curiosidades 💕</h1>
+
+    <p class="termo">
+      <b>Termo de Consentimento</b><br><br>
+      Este quiz de perguntas e respostas tem como objetivo conscientizar sobre como determinadas causas são
+      frequentemente negligenciadas pela sociedade. A intenção é estimular reflexão, promover entendimento e
+      incentivar a busca por mudanças positivas.<br><br>
+
+      Para fins de pesquisa, nenhum dado pessoal será coletado, como nome, e-mail ou informações de identificação.
+      Apenas as respostas serão analisadas de forma anônima e agrupada em porcentagens, preservando totalmente sua
+      privacidade.<br><br>
+
+      A participação é voluntária, e você pode desistir a qualquer momento antes de finalizar o quiz.<br><br>
+
+      <b>Você concorda em participar do quiz seguindo os termos acima?</b>
+    </p>
+
+    <div class="consent-buttons">
+      <button id="aceito-btn" onclick="aceitarTermo()">Sim, aceito</button>
+      <button id="recuso-btn" onclick="recusarTermo()">Não aceito</button>
+    </div>
+
+    <input type="text" id="username" placeholder="Seu nome" disabled>
+    <button id="entrar-btn" onclick="login()" disabled>Entrar</button>
+    <button onclick="showHowToPlay()">Como jogar 🎀</button>
+  </div>
+
+  <!-- Menu principal -->
+  <div id="menu-screen" class="screen">
+    <h1>Bem-vinda(o), <span id="playerName"></span>! 💐</h1>
+    <button onclick="startGame()">Jogar 🎲</button>
+    <button onclick="showAcertos()">Seus acertos 🌟</button>
+    <button onclick="logout()">Sair 🚪</button>
+  </div>
+
+  <!-- Como jogar -->
+  <div id="howto-screen" class="screen">
+    <h2>Como Jogar 🌸</h2>
+    <p>
+      Primeiro, digite seu <strong>nome</strong> após aceitar o termo e clique em “Entrar”.<br>
+      Você verá três opções:
+    </p>
+    <p>
+      🎲 <b>Jogar</b> — responda perguntas e aumente seus acertos.<br>
+      🌟 <b>Seus acertos</b> — confira quantas questões você acertou.<br>
+      🚪 <b>Sair</b> — volta para a tela inicial.
+    </p>
+    <button onclick="backToLogin()">Voltar</button>
+  </div>
+
+  <!-- Tela do jogo -->
+  <div id="game-screen" class="screen">
+    <h2>Quiz de Curiosidades 🎀</h2>
+    
+    <div id="question-area">Clique em "Próxima pergunta"!</div>
+    <button id="draw-btn" onclick="drawQuestion()">Próxima pergunta 🍀</button>
+
+    <div id="answers"></div>
+
+    <div id="explicacao" class="explicacao"></div>
+
+    <button id="next-btn" onclick="nextQuestion()" style="display:none;">Próxima Pergunta ➡️</button>
+
+    <button onclick="backToMenu()">Voltar</button>
+  </div>
+
+  <!-- Tela de acertos -->
+  <div id="acertos-screen" class="screen">
+    <h2>Seus Acertos 🌟</h2>
+    <div id="acertos-count">Você ainda não começou o jogo!</div>
+    <button onclick="backToMenu()">Voltar</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
